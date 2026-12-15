@@ -75,5 +75,5 @@ MENUS.forEach((name,i)=>{
 });
 taskPage();
 
-function fit(){const m=document.querySelector("main");const k=Math.min(1,m.clientHeight/1020,m.clientWidth/1480);main.style.transform=`scale(${k})`;main.style.width=(100/k)+"%";}
+function fit(){const m=document.querySelector("main");const k=Math.min(1,m.clientHeight/1360,m.clientWidth/1480);main.style.transform=`scale(${k})`;main.style.width=(100/k)+"%";}
 addEventListener("resize",fit);fit();
