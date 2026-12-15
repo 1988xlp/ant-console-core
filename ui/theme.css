@@ -101,3 +101,9 @@ h2{font-size:22px;letter-spacing:.5px}
 .seg{border-radius:999px;padding:5px}.seg div{border-radius:999px;padding:7px 16px}
 input[type=number]{height:36px;border-radius:10px;border:1px solid var(--border);padding:0 10px}
 .nav div{border-radius:12px;padding:12px 14px}
+/* 整页适配窗口：不上下滚动，内容随窗口缩放完整显示 */
+html,body{height:100%;overflow:hidden}
+.app{height:100vh}
+main{overflow:hidden}
+.ver{text-align:center}
+#fit{transform-origin:top left}
