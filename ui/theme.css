@@ -1,26 +1,37 @@
-/* ANT 控制台重置版主题：白底、轻边框、圆角、低饱和蓝绿渐变（沿用 10.3.00 语言） */
-:root{
-  --bg:#ffffff; --surface:#ffffff; --surface-soft:#f7fafc;
-  --border:#dbe5ef; --text:#1f2a37; --muted:#7a8a9c;
-  --brand:#17427f; --grad:linear-gradient(90deg,#dff3ec,#e3eefc);
-  --grad-hover:linear-gradient(90deg,#e8f7f1,#eaf2fd);
-  --tier1:#16a34a; --tier2:#2563eb; --tier3:#ca8a04; --danger:#dc2626;
-  --radius:14px; --radius-pill:999px;
-}
+:root{--bg:#fff;--border:#dbe5ef;--text:#1f2a37;--muted:#7a8a9c;--brand:#17427f;
+--grad:linear-gradient(90deg,#dff3ec,#e3eefc);--grad2:linear-gradient(90deg,#e8f7f1,#eaf2fd);
+--t1:#16a34a;--t2:#2563eb;--t3:#ca8a04}
 *{box-sizing:border-box;font-family:"Microsoft YaHei",system-ui,sans-serif}
 body{margin:0;background:var(--bg);color:var(--text)}
-.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
-.side{border-right:1px solid var(--border);padding:20px 14px;background:var(--surface)}
-.logo{font-size:20px;font-weight:800;color:var(--brand)}
-.sub{font-size:12px;color:var(--muted);margin:4px 0 20px}
-.nav div{padding:10px 12px;border-radius:10px;margin:4px 0;color:#42566b;cursor:pointer}
-.nav div:hover{background:var(--grad-hover)}
-.nav .on{background:var(--grad);color:var(--brand);font-weight:700}
-.main{padding:20px 24px;background:var(--bg)}
-.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.pill{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-pill);padding:7px 14px;font-size:13px}
-.pill.work{background:var(--grad);border-color:transparent;font-weight:700}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
-.btn{border:1px solid var(--border);background:var(--surface-soft);border-radius:10px;padding:7px 14px;cursor:pointer}
-.btn:hover{background:var(--grad-hover)}
-.empty{border:1px dashed var(--border);border-radius:var(--radius);padding:48px;text-align:center;color:var(--muted);margin-top:18px}
+.app{display:grid;grid-template-columns:168px 1fr;min-height:100vh}
+.side{border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column}
+.logo{font-size:30px;font-weight:900;color:#2f7de1;background:var(--grad);border-radius:10px;text-align:center;padding:2px}
+.sub{text-align:center;font-weight:700;margin:6px 0 18px}
+.nav div{padding:9px 10px;border-radius:999px;margin:3px 0;color:#33475e;cursor:pointer;font-size:14px}
+.nav div:hover{background:var(--grad2)} .nav .on{background:var(--grad);font-weight:700;color:var(--brand)}
+.side .foot{margin-top:auto;color:#33475e;font-size:14px}.ver{color:var(--muted);font-size:12px;margin-top:8px}
+.main{padding:16px 20px} h1{font-size:22px;margin:2px 0 14px}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.panel{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px;background:#fff}
+.panel h3{margin:0 0 10px;font-size:15px}
+.chip{display:inline-block;background:var(--grad);border-radius:8px;padding:3px 10px;font-weight:700}
+.btn{border:1px solid var(--border);background:#f4f8fc;border-radius:999px;padding:5px 16px;cursor:pointer}
+.btn:hover{background:var(--grad2)} .muted{color:var(--muted);font-size:12px}
+.inst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.inst div{border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;cursor:pointer;font-size:13px}
+.inst .sel{background:var(--grad);font-weight:700;color:var(--brand)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1;margin:0 4px}
+.dot.on{background:#2f7de1}.dot.warn{background:#f59e0b}
+.pool-card{background:var(--grad2);border-radius:10px;padding:12px;margin:8px 0}
+.pool-card b{color:var(--brand)} .pool-card .row{display:flex;justify-content:space-between}
+.pill{border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:12px;background:#fff}
+.pill.work{background:var(--grad);font-weight:700;border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.seg{display:flex;gap:8px}.seg div{flex:1;text-align:center;border:1px solid var(--border);border-radius:10px;padding:10px;cursor:pointer}
+.seg .on{background:var(--grad);font-weight:700;color:var(--brand)}
+.num{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:6px 10px;margin:4px}
+.tgl{display:flex;justify-content:space-between;padding:7px 2px;font-size:14px}
+.sw{width:40px;height:22px;border-radius:999px;background:#e2e8f0;position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:#7cc7e8}.sw.on::after{left:20px}
+.start{background:#2f7de1;color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer}
