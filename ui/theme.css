@@ -74,3 +74,11 @@ body{margin:0;background:var(--bg);color:var(--text)}
 .stages{display:flex;gap:6px;background:#eef2f7;border-radius:999px;padding:6px;margin-top:12px;align-items:center}
 .stages div{flex:1;text-align:center;padding:8px 0;border-radius:999px;cursor:pointer;color:#42566b}
 .stages .on{background:#fff;font-weight:700;border:1.5px solid #111}
+/* 修复窄列挤压：三段药丸保持横排形状，不被压成圆 */
+.cols{grid-template-columns:1fr 1.25fr}
+.ladder{border-radius:28px;padding:16px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tier{border-radius:999px;padding:12px 16px;min-width:0;white-space:nowrap}
+.tier .n{font-size:18px}
+.stages{flex-wrap:nowrap}.stages div{font-size:13px;white-space:nowrap}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}}
