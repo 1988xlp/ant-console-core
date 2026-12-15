@@ -1,5 +1,5 @@
 :root{--bg:#fff;--border:#dbe5ef;--text:#1f2a37;--muted:#7a8a9c;--brand:#17427f;
---grad:linear-gradient(90deg,#dff3ec,#e3eefc);--grad2:linear-gradient(90deg,#e8f7f1,#eaf2fd);
+--grad:#e8f2fb;--grad2:#eef4fa;
 --t1:#16a34a;--t2:#2563eb;--t3:#ca8a04}
 *{box-sizing:border-box;font-family:"Microsoft YaHei",system-ui,sans-serif}
 body{margin:0;background:var(--bg);color:var(--text)}
@@ -45,3 +45,12 @@ body{margin:0;background:var(--bg);color:var(--text)}
 .pool-card .mid{text-align:center;font-weight:700}
 .c1{color:var(--t1)} .c2{color:var(--t2)} .c3{color:var(--t3)}
 .pool-card .speed{font-weight:700}
+/* Leo 2026-12-15：底色取消渐变改纯色；选中边框变黑做状态反馈 */
+.logo{background:#e3eefc}
+.nav .on{background:#e8f2fb;border:1.5px solid #111}
+.chip{background:#e8f2fb}
+.pill.work{background:#e8f2fb;border:1.5px solid #111}
+.pool-card{background:#f4f8fc;border:1px solid var(--border)}
+.inst .sel{background:#e8f2fb;border:1.5px solid #111}
+.seg .on{background:#e8f2fb;border:1.5px solid #111}
+.btn:hover,.nav div:hover{background:#eef4fa}
