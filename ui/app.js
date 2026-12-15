@@ -11,9 +11,11 @@ function taskPage(){
      <button class="btn" id="all">全选</button> <button class="btn" id="none">清空</button>
      <span class="muted" id="cnt" style="float:right"></span>
      <div class="inst" id="inst"></div></div>
-   <div class="panel"><span class="chip">节点池</span>
-     <span class="pill">重配中…</span> <span class="pill work">延迟筛选中 已配0/5</span>
-     <span class="pill" style="float:right">IP时区</span><div id="pool"></div></div>
+   <div class="panel"><div class="pool-head"><span class="chip">节点池</span>
+     <span class="pill work" id="poolPill" title="一阶入阶15 达标7｜二阶入阶23 达标3｜三阶入阶0">配对完成 达标7 可配2 已配5/5</span>
+     <span class="pill" style="margin-left:auto">IP时区</span></div>
+     <div class="tierbar"><div class="lit1">一阶 15</div><div class="lit2">二阶 23</div><div>三阶 0</div></div>
+     <div id="pool"></div></div>
   </div>
   <div class="grid2">
    <div class="panel"><span class="chip">策略</span><span class="muted" style="float:right">执行预览</span>
@@ -36,7 +38,11 @@ function taskPage(){
     cnt.textContent = `已勾选: ${selected.size} 个实例`;
     inst.innerHTML = INSTANCES.map(n=>`<div class="${selected.has(n)?'sel':''}" data-n="${n}">${n}<span class="dot ${selected.has(n)?'on':''}"></span>0</div>`).join("");
     inst.querySelectorAll("div").forEach(el=>el.onclick=()=>{const n=el.dataset.n;selected.has(n)?selected.delete(n):selected.add(n);render();});
-    pool.innerHTML = [...selected].slice(0,5).map((n,i)=>`<div class="pool-card"><div class="row"><b>节点组${i+1}–${n}</b><span class="muted">占用0/共89　配对 =</span></div><div>等待分配 · 4s</div></div>`).join("") || '<p class="muted">未勾选实例</p>';
+    const DEMO=[["美国-HY2-56",1,"2.95"],["JP 3",1,"1.87"],["JP 2",1,"1.53"],["美国-HY2-35",2,"1.91"],["美国-HY2-31",2,"1.62"]];
+    pool.innerHTML = [...selected].slice(0,5).map((n,i)=>{const d=DEMO[i%DEMO.length];
+      return `<div class="pool-card"><div class="row"><b>节点组${i+1}–${n}</b><span class="muted">占用0/共89</span><button class="btn pair">配对</button></div>
+      <div class="row"><span>${d[0]}</span><span class="mid c${d[1]}">${["","一","二","三"][d[1]]}阶IP 网速达标</span><span class="speed c${d[1]}">${d[2]} MB/s</span></div></div>`;}).join("") || '<p class="muted">未勾选实例</p>';
+    pool.querySelectorAll(".pair").forEach(b=>b.onclick=()=>{b.textContent="正在测速…";setTimeout(()=>b.textContent="配对",1600);});
   }
   document.getElementById("all").onclick=()=>{selected=new Set(INSTANCES);render();};
   document.getElementById("none").onclick=()=>{selected.clear();render();};
