@@ -11,10 +11,22 @@ function taskPage(){
      <button class="btn" id="all">全选</button> <button class="btn" id="none">清空</button>
      <span class="muted" id="cnt" style="float:right"></span>
      <div class="inst" id="inst"></div></div>
-   <div class="panel"><div class="pool-head"><span class="chip">节点池</span>
-     <span class="pill work" id="poolPill" title="一阶入阶15 达标7｜二阶入阶23 达标3｜三阶入阶0">配对完成 达标7 可配2 已配5/5</span>
-     <span class="pill" style="margin-left:auto">IP时区</span></div>
-     <div class="tierbar"><div class="lit1">一阶 15</div><div class="lit2">二阶 23</div><div>三阶 0</div></div>
+   <div class="panel">
+     <div class="pool-box">
+       <div class="head"><div><h3>节点池</h3><div class="muted">打开控制台自动分阶测速</div></div>
+       <span class="alloc">67 个可分配</span><span class="pill">IP时区</span></div>
+       <div class="ladder">
+         <div class="row"><span class="title"><span style="color:#22a35a">●</span> IP阶梯 <span class="state">已完成 · 保留 29:16</span></span>
+         <span class="big">67 可分配</span></div>
+         <div class="tiers">
+           <div class="tier g sel">● 一阶 <small>优质</small><span class="n">15/18</span><div class="bar"></div></div>
+           <div class="tier b">● 二阶 <small>良品</small><span class="n">28/34</span><div class="bar"></div></div>
+           <div class="tier y">● 三阶 <small>保底</small><span class="n">24/33</span><div class="bar"></div></div>
+         </div>
+       </div>
+       <div class="stages"><div>延迟分阶</div><div>一阶测速</div><div>二阶测速</div><div>三阶测速</div><div class="on">已完成</div></div>
+       <p class="muted">三阶测完，优质、良品、保底三段全部保持点亮；结果保留 30 分钟，倒计时走完自动重测。</p>
+     </div>
      <div id="pool"></div></div>
   </div>
   <div class="grid2">
@@ -51,6 +63,7 @@ function taskPage(){
   document.getElementById("scripts").innerHTML = scripts.map(s=>`<div class="tgl">${s}<span class="sw"></span></div>`).join("");
   document.getElementById("acts").innerHTML = ["评论","转发","点赞","收藏","关注"].map(s=>`<div>${s} <span class="sw" style="display:inline-block;vertical-align:middle"></span></div>`).join("");
   main.querySelectorAll(".sw").forEach(sw=>sw.onclick=e=>{e.stopPropagation();sw.classList.toggle("on");});
+  main.querySelectorAll(".tiers,.stages").forEach(g=>g.querySelectorAll("div").forEach(d=>d.onclick=()=>{g.querySelectorAll("div").forEach(x=>x.classList.remove("sel","on"));d.classList.add(g.classList.contains("tiers")?"sel":"on");}));
   main.querySelectorAll(".seg").forEach(seg=>seg.querySelectorAll("div").forEach(d=>d.onclick=()=>{seg.querySelectorAll("div").forEach(x=>x.classList.remove("on"));d.classList.add("on");}));
 }
 function placeholder(name){ main.innerHTML = `<h1>${name}</h1><div class="panel"><p class="muted">${name}页面按旧控制台格式逐个填入。</p></div>`; }

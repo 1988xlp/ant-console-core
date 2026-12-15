@@ -54,3 +54,23 @@ body{margin:0;background:var(--bg);color:var(--text)}
 .inst .sel{background:#e8f2fb;border:1.5px solid #111}
 .seg .on{background:#e8f2fb;border:1.5px solid #111}
 .btn:hover,.nav div:hover{background:#eef4fa}
+/* IP阶梯药丸设计稿落地：纯色大药丸三段，选中黑边 */
+.pool-box{background:#eaf2fb;border-radius:18px;padding:16px;margin-bottom:12px}
+.pool-box .head{display:flex;justify-content:space-between;align-items:start}
+.pool-box h3{margin:0;font-size:17px}
+.alloc{background:#e6f6ec;color:#15803d;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px}
+.ladder{background:#fff;border-radius:999px;padding:16px 20px;margin-top:14px}
+.ladder .row{display:flex;justify-content:space-between;align-items:center}
+.ladder .title{font-size:19px;font-weight:800}
+.ladder .state{color:var(--muted);font-weight:400;font-size:15px}
+.ladder .big{color:#15803d;font-size:19px;font-weight:800}
+.tiers{display:flex;gap:12px;margin-top:14px}
+.tier{flex:1;border-radius:999px;color:#fff;padding:14px 18px;cursor:pointer;border:2px solid transparent}
+.tier .n{font-size:21px;font-weight:800;float:right}
+.tier .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.85);margin-top:12px;clear:both}
+.tier.g{background:#22a35a}.tier.b{background:#3b82c4}.tier.y{background:#e8b23a;color:#5b4300}
+.tier.y .bar{background:rgba(91,67,0,.7)}
+.tier.sel{border-color:#111}
+.stages{display:flex;gap:6px;background:#eef2f7;border-radius:999px;padding:6px;margin-top:12px;align-items:center}
+.stages div{flex:1;text-align:center;padding:8px 0;border-radius:999px;cursor:pointer;color:#42566b}
+.stages .on{background:#fff;font-weight:700;border:1.5px solid #111}
