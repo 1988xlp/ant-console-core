@@ -87,3 +87,7 @@ body{margin:0;background:var(--bg);color:var(--text)}
 .tier .n{float:none;margin-left:auto}
 .tier .bar{position:absolute;left:20px;right:20px;bottom:14px;margin:0}
 .ladder{border-radius:36px}
+/* 精修：向设计稿靠拢，柔和阴影与间距 */
+.panel{box-shadow:0 2px 14px rgba(30,60,100,.06);border-radius:18px}
+.pool-box{box-shadow:inset 0 0 0 1px #d7e6f5}
+.ver{line-height:1.7}
